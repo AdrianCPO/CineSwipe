@@ -1,0 +1,23 @@
+.app-layout {
+  min-height: 100dvh;
+  display: flex;
+  flex-direction: column;
+}
+
+.page-content {
+  flex: 1 1 auto;
+  padding-bottom: calc(72px + env(safe-area-inset-bottom));
+}
+
+/* Mobile */
+@media (max-width: 768px) {
+  .page-content {
+    margin-top: -6rem;
+  }
+}
+/* Desktop */
+@media (min-width: 769px) {
+  .page-content {
+    margin-top: -4rem;
+  }
+}

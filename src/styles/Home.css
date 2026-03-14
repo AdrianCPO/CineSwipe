@@ -1,0 +1,138 @@
+/* ====== Layout variables (lätt att justera) ====== */
+:root {
+  --deck-width: min(80vw, 360px);
+  --gap: 12px;
+
+  --btn-size: 56px; /* höjd/bredd på kontroller */
+  --btn-radius: 8px;
+  --btn-font: 24px;
+}
+
+/* ====== Sidoram ====== */
+.page-center {
+  margin-top: 20px;
+  width: 100%;
+  max-width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px 12px calc(96px + env(safe-area-inset-bottom));
+}
+
+.swipe-wrap {
+  position: relative; /* referens för ev. absoluta barn */
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--gap);
+}
+
+/* ====== Piltips över kort ====== */
+.arrow-overlay {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 8px;
+  pointer-events: none; /* låt korten ta klick */
+  z-index: 1200;
+}
+
+.arrow-overlay .arrow,
+.arrow {
+  font-size: 2rem;
+  opacity: 0.8;
+}
+.arrow {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  font-size: 24px; /* fallback om inte i .arrow-overlay */
+  opacity: 0.6;
+}
+.arrow.left {
+  left: 8px;
+}
+.arrow.right {
+  right: 8px;
+}
+
+/* ====== Kontrollrad under kort ====== */
+.controls {
+  /* Låt den ligga i normal flödeslayout under kortet */
+  display: flex;
+  align-items: center;
+  justify-content: space-between; /* X – Info – Hjärta */
+  gap: 1rem;
+  width: var(--deck-width); /* matcha kortens bredd */
+  padding: 0 1rem;
+  box-sizing: border-box;
+  max-width: 100%;
+  /* Inga pointer-events-hack behövs när den inte är overlay */
+}
+
+/* ====== Gemensam knappstil för X / Info / Heart ====== */
+.controls button {
+  width: var(--btn-size);
+  height: var(--btn-size);
+  border-radius: var(--btn-radius);
+  border: 1px solid #cfd3d8;
+  background: #fff;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: var(--btn-font); /* styr ikon/emoji-storlek */
+  line-height: 1;
+  cursor: pointer;
+  transition: transform 0.2s ease-in-out, filter 0.15s ease-in-out;
+}
+
+.controls button:hover {
+  transform: scale(1.06);
+  filter: brightness(0.98);
+}
+.controls button:active {
+  transform: scale(0.94);
+}
+.controls button:focus {
+  outline: 3px solid rgba(59, 130, 246, 0.4);
+  outline-offset: 2px;
+}
+
+/* ====== Valfri special för hjärtat (behåll er röda look) ====== */
+.heart-button {
+  border-width: 3px;
+  border-color: rgb(221, 105, 105);
+  background: rgba(249, 247, 247, 0.96);
+}
+
+/* Centrera sidinnehåll (loading/error/ready) */
+.page-center {
+  position: absolute;    /*Maricel .... This position can also be changed to FIXED, if necessary*/
+  min-height: 100dvh;
+  display: flex;
+  align-items: center; /* vertikalt */
+  justify-content: center; /* horisontellt */
+  padding: 1rem;
+}
+
+/* (valfritt) gör felkortet lite tydligare */
+.error-card {
+  padding: 1rem 1.25rem;
+  border: 1px solid #f3c2c2;
+  background: #fff4f4;
+  border-radius: 8px;
+  max-width: 520px;
+  width: 100%;
+}
+.error-card button {
+  margin-top: 0.75rem;
+}
+
+@media (min-width: 769px) {
+  .page-center {
+    position: absolute;
+  }
+}
